@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | MAKOS Climate OT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css files/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="makos_logo.png" alt="MAKOS Climate OT Logo" class="logo-img">
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="problems.html">Problems Addressed</a></li>
+                <li><a href="program.html">Home Program</a></li>
+                <li><a href="education.html">Education Hub</a></li>
+                <li><a href="therapists.html">Our Therapists</a></li>
+                <li><a href="booking.html" class="active">Book Appointment</a></li>
+                <li><a href="portal.html" class="portal-btn">Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="page-title">Book an Evaluation</h1>
+            <p class="section-subtitle">Set up a clinical assessment with our Occupational Therapists to design your custom climate-active recovery plan.</p>
+            
+            <form id="booking-form" class="standard-form" style="max-width: 700px; margin: 0 auto;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="book-name">Patient Name</label>
+                        <input type="text" id="book-name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="book-email">Email Address</label>
+                        <input type="email" id="book-email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="specialist-type">Therapy Program Requested</label>
+                        <select id="specialist-type" required>
+                            <option value="">-- Select Option --</option>
+                            <option value="In-Home OT">In-Home Clinical OT Evaluation</option>
+                            <option value="Remote Consultation">Remote Tele-Rehab Consultation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-date">Preferred Date</label>
+                        <input type="date" id="book-date" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary submit-btn">Request My Appointment</button>
+                <div id="booking-status" class="status-msg"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 MAKOS Climate OT. Healing people, protecting ecosystems.</p>
+            <div class="footer-links">
+                <a href="about.html">About Us</a> | 
+                <a href="contact.html">Contact</a> | 
+                <a href="privacy.html">Privacy Policy</a> | 
+                <a href="terms.html">Terms of Use</a>
+            </div>
+            <p class="designed-by">Designed by Keymos_golden</p>
+        </div>
+    </footer>
+    <script src="../script files/script.js"></script>
+</body>
+</html>

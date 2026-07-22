@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | MAKOS Climate OT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css files/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="makos_logo.png" alt="MAKOS Climate OT Logo" class="logo-img">
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="problems.html">Problems Addressed</a></li>
+                <li><a href="program.html">Home Program</a></li>
+                <li><a href="education.html">Education Hub</a></li>
+                <li><a href="therapists.html">Our Therapists</a></li>
+                <li><a href="booking.html">Book Appointment</a></li>
+                <li><a href="portal.html" class="portal-btn">Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="page-title">Contact Our Support Team</h1>
+            <p class="section-subtitle">Have questions about adaptive guides, therapist listings, or our USSD and offline phone systems? Reach out to us directly.</p>
+            
+            <div class="contact-layout">
+                <form id="contact-form" class="standard-form">
+                    <div class="form-group">
+                        <label for="contact-name">Your Full Name</label>
+                        <input type="text" id="contact-name" placeholder="e.g., Clara Barton" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" placeholder="e.g., clara@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-msg">How can we assist you?</label>
+                        <textarea id="contact-msg" rows="4" placeholder="Type your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+                    <div id="contact-status" class="status-msg"></div>
+                </form>
+
+                <div class="contact-details-box">
+                    <h3>Alternative Offline Access</h3>
+                    <p>If you do not have a reliable internet connection, you can access our programs and log activities offline via phone:</p>
+                    <ul class="offline-contact-list">
+                        <li><strong>USSD Code:</strong> Dial <code>*800#</code> from any basic mobile phone.</li>
+                        <li><strong>IVR Voice Service:</strong> Call our automated interactive helpline to hear recovery guides in <strong>Twi, Ewe, Dagbani, and Ga</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 MAKOS Climate OT. Healing people, protecting ecosystems.</p>
+            <div class="footer-links">
+                <a href="about.html">About Us</a> | 
+                <a href="contact.html">Contact</a> | 
+                <a href="privacy.html">Privacy Policy</a> | 
+                <a href="terms.html">Terms of Use</a>
+            </div>
+            <p class="designed-by">Designed by Keymos_golden</p>
+        </div>
+    </footer>
+    <script src="../script files/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Home Therapy Program | MAKOS Climate OT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css files/style.css" />
+    <style>
+        /* Activity Selection */
+        .activity-selector {
+            background: #f8f9fa;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e9ecef;
+            box-shadow: var(--box-shadow);
+        }
+
+        .activity-selector label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.75rem;
+            color: #1a3c34;
+            font-size: 1.15rem;
+        }
+
+        .activity-selector select {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.9rem 1.2rem; /* Enhanced touch target size */
+            border-radius: 0.8rem;
+            border: 2px solid #ced4da;
+            font-size: 1.05rem;
+            font-weight: 600;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .activity-selector select:focus {
+            outline: none;
+            border-color: #2a9d8f;
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+        }
+
+        /* Level Display */
+        .level-display {
+            margin-top: 2rem;
+        }
+
+        .level-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+            border-left: 6px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .level-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #f1f1f1;
+            padding-bottom: 0.75rem;
+        }
+
+        .level-header h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.3rem;
+            color: #1a3c34;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        .level-badge {
+            font-size: 0.85rem;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .badge-fine {
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+
+        .badge-grip {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .badge-balance {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-cognitive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-holistic {
+            background: #f3e5f5;
+            color: #4a148c;
+        }
+
+        .level-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        .level-meta-grid span {
+            background: #f1f8e9;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 1px solid #dcedc8;
+        }
+
+        .level-instructions {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .level-instructions li {
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        .level-audio {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            background: #fafafa;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-sm {
+            font-size: 1rem !important;
+            padding: 0.5rem 1.2rem !important;
+        }
+
+        .no-activity {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: #555;
+            background: var(--white);
+            border-radius: 1.5rem;
+            border: 1px dashed var(--border-color);
+        }
+
+        .no-activity h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="makos_logo.png" alt="MAKOS Climate OT Logo" class="logo-img" />
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="problems.html">Problems Addressed</a></li>
+                <li><a href="program.html" class="active">Home Program</a></li>
+                <li><a href="education.html">Education Hub</a></li>
+                <li><a href="therapists.html">Our Therapists</a></li>
+                <li><a href="booking.html">Book Appointment</a></li>
+                <li><a href="portal.html" class="portal-btn">Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+
+            <h1 class="page-title">Clinical Adaptive Activities</h1>
+            <p class="section-subtitle">Select an activity below. Each activity is clinically graded to match your recovery level. You can also choose a language to hear instructions read aloud.</p>
+
+            <!-- Activity Selector -->
+            <div class="activity-selector">
+                <label for="activitySelect">Choose an activity:</label>
+                <select id="activitySelect">
+                    <option value="">-- Please select --</option>
+                    <option value="sorting">Plastic Sorting</option>
+                    <option value="gardening"> Gardening</option>
+                    <option value="planting"> Planting</option>
+                </select>
+            </div>
+
+            <!-- Level Display -->
+            <div id="levelDisplay" class="level-display">
+                <div class="no-activity">
+                    <h3>🌍 Select an activity above</h3>
+                    <p>Choose an activity to see the graded levels and detailed instructions.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 MAKOS Climate OT. Rebuilding Lives, Restoring Our Planet.</p>
+            <div class="footer-links">
+                <a href="about.html">About Us</a> |
+                <a href="contact.html">Contact</a> |
+                <a href="privacy.html">Privacy Policy</a> |
+                <a href="terms.html">Terms of Use</a>
+            </div>
+            <p class="designed-by">Designed by Keymos_golden</p>
+        </div>
+    </footer>
+
+    <!-- unified script link -->
+    <script src="../script files/script.js"></script>
+    <script>
+        // ------------------------------------------------------------
+        // DATA: All activities with detailed levels
+        // ------------------------------------------------------------
+        const activityData = {
+            sorting: {
+                name: "Plastic Sorting",
+                icon: "♻️",
+                levels: [
+                    {
+                        level: 1,
+                        title: "Fine Motor (Basic)",
+                        badge: "Fine Motor",
+                        badgeClass: "badge-fine",
+                        duration: "5 minutes",
+                        materials: "10 red bottle caps, 10 blue bottle caps, 2 small bowls",
+                        steps: [
+                            "Place the 10 red caps and 10 blue caps in a mixed pile.",
+                            "Using your thumb and index finger, pick up one cap at a time.",
+                            "Sort the caps by colour: red caps in the red bowl, blue caps in the blue bowl.",
+                            "Complete all 20 caps. Focus on clean, precise pinching movements."
+                        ],
+                        clinical: "Trains pincer grasp, hand-eye coordination, and visual discrimination.",
+                        climate: "Plastic caps are prepared for recycling, reducing plastic waste in landfills and oceans."
+                    },
+                    {
+                        level: 2,
+                        title: "Fine Motor (Advanced)",
+                        badge: "Fine Motor",
+                        badgeClass: "badge-fine",
+                        duration: "7 minutes",
+                        materials: "5 red, 5 blue, 5 green, 5 yellow bottle caps (20 total), 4 small bowls",
+                        steps: [
+                            "Mix all 20 caps together.",
+                            "Using your thumb and index finger, pick up one cap at a time.",
+                            "Sort the caps by colour into the 4 bowls: red, blue, green, yellow.",
+                            "Complete all 20 caps. Focus on speed and precision."
+                        ],
+                        clinical: "Trains more precise pincer grasp, visual scanning, and categorization skills.",
+                        climate: "More plastic caps are prepared for efficient recycling."
+                    },
+                    {
+                        level: 3,
+                        title: "Grip Strength (Basic)",
+                        badge: "Grip Strength",
+                        badgeClass: "badge-grip",
+                        duration: "10 minutes",
+                        materials: "10 empty plastic bottles with caps, collection bin",
+                        steps: [
+                            "Hold one empty plastic bottle in your recovery hand.",
+                            "Squeeze the bottle firmly until it is completely flat.",
+                            "Place the flattened bottle in the collection bin.",
+                            "Repeat for all 10 bottles.",
+                            "Then, twist the caps on and off each bottle 5 times."
+                        ],
+                        clinical: "Builds grip strength, wrist stability, and forearm rotation.",
+                        climate: "Flattened bottles take up less space during transport, reducing fuel used in recycling logistics."
+                    },
+                    {
+                        level: 4,
+                        title: "Grip Strength (Advanced)",
+                        badge: "Grip Strength",
+                        badgeClass: "badge-grip",
+                        duration: "12 minutes",
+                        materials: "20 empty plastic bottles with caps, collection bin",
+                        steps: [
+                            "Hold one empty plastic bottle in your recovery hand.",
+                            "Squeeze the bottle firmly until it is completely flat.",
+                            "Place the flattened bottle in the collection bin.",
+                            "Repeat for all 20 bottles, alternating between your recovery hand and your non-recovery hand.",
+                            "Then, twist the caps on and off each bottle 5 times using both hands."
+                        ],
+                        clinical: "Builds sustained grip strength and bilateral hand coordination.",
+                        climate: "More flattened bottles prepared for efficient recycling."
+                    },
+                    {
+                        level: 5,
+                        title: "Balance (Basic)",
+                        badge: "Balance",
+                        badgeClass: "badge-balance",
+                        duration: "10 minutes",
+                        materials: "15 plastic bottles, 3 bins placed at different distances, stool",
+                        steps: [
+                            "Sit on a stool with the 3 bins placed at different distances in front of you.",
+                            "Reach forward to pick up one bottle at a time.",
+                            "Place the bottle in the bin closest to you. Then reach for the next bin, and the furthest bin.",
+                            "Focus on maintaining your sitting balance while reaching in different directions."
+                        ],
+                        clinical: "Trains trunk control, reaching, and weight shifting.",
+                        climate: "Bottles are sorted for recycling, supporting the circular economy."
+                    },
+                    {
+                        level: 6,
+                        title: "Balance (Advanced)",
+                        badge: "Balance",
+                        badgeClass: "badge-balance",
+                        duration: "12 minutes",
+                        materials: "20 plastic bottles, 4 bins at different heights, table",
+                        steps: [
+                            "Stand at a table with 4 bins placed at different heights (some on the table, some on the floor, some to the side).",
+                            "Reach up, down, forward, and sideways to pick up each bottle and place it in the correct bin.",
+                            "Focus on maintaining your standing balance while reaching in all directions."
+                        ],
+                        clinical: "Trains standing balance, dynamic reaching, and postural control.",
+                        climate: "Full participation in recycling activities."
+                    },
+                    {
+                        level: 7,
+                        title: "Cognitive (Basic)",
+                        badge: "Cognitive",
+                        badgeClass: "badge-cognitive",
+                        duration: "10 minutes",
+                        materials: "5 small bottles, 5 medium bottles, 5 large bottles, 3 coloured bins (red, blue, green)",
+                        steps: [
+                            "Look at the 3 coloured bins. Red = small bottles, Blue = medium bottles, Green = large bottles.",
+                            "Pick up one bottle at a time and place it in the correct bin.",
+                            "Follow the sequence: 'Small in red, medium in blue, large in green.'",
+                            "Complete all 15 bottles. Focus on remembering the sequence."
+                        ],
+                        clinical: "Trains attention, sequencing, and following multi-step instructions.",
+                        climate: "Bottles are sorted by size for efficient recycling, reducing processing energy."
+                    },
+                    {
+                        level: 8,
+                        title: "Cognitive (Advanced)",
+                        badge: "Cognitive",
+                        badgeClass: "badge-cognitive",
+                        duration: "15 minutes",
+                        materials: "20 mixed plastic items (bottles, caps, containers), 4 sorting bins",
+                        steps: [
+                            "Look at all 20 mixed items. Notice they are different sizes, colours, and types.",
+                            "Plan the most efficient way to sort them. You may sort by size first, then colour, or vice versa.",
+                            "Execute your plan. Sort all items into the 4 bins.",
+                            "Reflect: Was your plan efficient? How could you improve it?"
+                        ],
+                        clinical: "Trains planning, problem-solving, and task organisation.",
+                        climate: "Items are sorted correctly for recycling, improving recycling quality."
+                    },
+                    {
+                        level: 9,
+                        title: "Holistic Integration",
+                        badge: "Holistic",
+                        badgeClass: "badge-holistic",
+                        duration: "20 minutes",
+                        materials: "Collection bag, sorting bins, collection bin for flattened bottles",
+                        steps: [
+                            "Collect 20-30 plastic bottles from around your house or garden.",
+                            "Bring them to a central sorting station.",
+                            "Sort them by size, colour, and type.",
+                            "Flatten each bottle and place it in the collection bin.",
+                            "Prepare them for recycling by bagging them.",
+                            "Complete the full task independently."
+                        ],
+                        clinical: "Integrates fine motor, grip strength, balance, and cognitive skills in one functional task.",
+                        climate: "Plastic is independently collected, sorted, and prepared for recycling."
+                    }
+                ]
+            },
+
+            gardening: {
+                name: "Gardening",
+                icon: "🌱",
+                levels: [
+                    {
+                        level: 1,
+                        title: "Fine Motor (Basic)",
+                        badge: "Fine Motor",
+                        badgeClass: "badge-fine",
+                        duration: "5 minutes",
+                        materials: "Garden bed or pot, collection bag",
+                        steps: [
+                            "Go to your garden bed or pot.",
+                            "Identify dry leaves, small stones, or debris.",
+                            "Pick up one item at a time using your thumb and index finger.",
+                            "Place each item in the collection bag.",
+                            "Complete 15 items."
+                        ],
+                        clinical: "Trains pincer grasp, hand-eye coordination, and precision.",
+                        climate: "Garden is maintained, promoting plant health and CO₂ absorption."
+                    },
+                    {
+                        level: 2,
+                        title: "Fine Motor (Advanced)",
+                        badge: "Fine Motor",
+                        badgeClass: "badge-fine",
+                        duration: "7 minutes",
+                        materials: "Small hand fork, garden bed with plants",
+                        steps: [
+                            "Hold the small hand fork with both hands.",
+                            "Gently loosen the soil around 5 plants.",
+                            "Use a gentle twisting motion to aerate the soil without damaging roots.",
+                            "Focus on using both hands together (bilateral coordination)."
+                        ],
+                        clinical: "Trains bilateral coordination and precision.",
+                        climate: "Plants grow better with aerated soil, improving CO₂ absorption."
+                    },
+                    {
+                        level: 3,
+                        title: "Grip Strength (Basic)",
+                        badge: "Grip Strength",
+                        badgeClass: "badge-grip",
+                        duration: "10 minutes",
+                        materials: "Small trowel, soil or garden bed",
+                        steps: [
+                            "Hold the trowel in your recovery hand.",
+                            "Dig 10 small holes in the soil.",
+                            "Squeeze the handle firmly with each dig.",
+                            "Focus on wrist stability and forearm rotation."
+                        ],
+                        clinical: "Builds grip strength, wrist stability, and forearm rotation.",
+                        climate: "Soil is prepared for planting, supporting food security and green spaces."
+                    },
+                    {
+                        level: 4,
+                        title: "Grip Strength (Advanced)",
+                        badge: "Grip Strength",
+                        badgeClass: "badge-grip",
+                        duration: "12 minutes",
+                        materials: "Hand rake, garden bed",
+                        steps: [
+                            "Hold the hand rake with both hands.",
+                            "Rake the soil for 10 minutes to prepare it for planting.",
+                            "Squeeze the handle firmly while raking.",
+                            "Alternate hands to build bilateral coordination."
+                        ],
+                        clinical: "Builds sustained grip strength and bilateral coordination.",
+                        climate: "Soil is prepared efficiently for planting."
+                    },
+                    {
+                        level: 5,
+                        title: "Balance (Basic)",
+                        badge: "Balance",
+                        badgeClass: "badge-balance",
+                        duration: "10 minutes",
+                        materials: "Stool, watering can, garden bed",
+                        steps: [
+                            "Sit on a stool near the garden bed.",
+                            "Reach forward to water 5 plants.",
+                            "Lean forward, sideways, and across midline to reach different plants.",
+                            "Focus on maintaining your sitting balance."
+                        ],
+                        clinical: "Trains trunk control, reaching, and weight shifting.",
+                        climate: "Plants are watered and maintained, supporting growth and CO₂ absorption."
+                    },
+                    {
+                        level: 6,
+                        title: "Balance (Advanced)",
+                        badge: "Balance",
+                        badgeClass: "badge-balance",
+                        duration: "12 minutes",
+                        materials: "Garden bed, weeding tool or harvesting basket",
+                        steps: [
+                            "Stand in front of the garden bed.",
+                            "Bend down to weed the garden or harvest vegetables.",
+                            "Maintain your balance while bending and reaching.",
+                            "Spend 10 minutes weeding or harvesting."
+                        ],
+                        clinical: "Trains standing balance, bending, and postural control.",
+                        climate: "Garden is maintained and food is harvested, reducing food transport emissions."
+                    },
+                    {
+                        level: 7,
+                        title: "Cognitive (Basic)",
+                        badge: "Cognitive",
+                        badgeClass: "badge-cognitive",
+                        duration: "10 minutes",
+                        materials: "Watering can, weeding tool",
+                        steps: [
+                            "Follow this gardening sequence: 'Water the plants, remove weeds, check the soil moisture.'",
+                            "Complete each step in order.",
+                            "Focus on remembering the sequence without prompting."
+                        ],
+                        clinical: "Trains attention, sequencing, and following instructions.",
+                        climate: "Garden is maintained correctly, supporting plant health."
+                    },
+                    {
+                        level: 8,
+                        title: "Cognitive (Advanced)",
+                        badge: "Cognitive",
+                        badgeClass: "badge-cognitive",
+                        duration: "15 minutes",
+                        materials: "Paper and pen, garden tools",
+                        steps: [
+                            "Plan a weekly garden maintenance schedule.",
+                            "Decide which tasks to do each day (watering, weeding, harvesting, soil preparation).",
+                            "Write down your schedule.",
+                            "Execute the plan for one day."
+                        ],
+                        clinical: "Trains planning, organisation, and decision-making.",
+                        climate: "Garden is managed independently, supporting long-term sustainability."
+                    },
+                    {
+                        level: 9,
+                        title: "Holistic Integration",
+                        badge: "Holistic",
+                        badgeClass: "badge-holistic",
+                        duration: "25 minutes",
+                        materials: "Complete garden tools and materials",
+                        steps: [
+                            "Plan your garden session (what to do, which tools to use, how long to spend).",
+                            "Prepare the soil (rake, add compost if available).",
+                            "Water the plants.",
+                            "Remove weeds.",
+                            "Harvest any ready vegetables.",
+                            "Clean and store your tools."
+                        ],
+                        clinical: "Integrates fine motor, grip strength, balance, and cognitive skills in one functional task.",
+                        climate: "A garden is maintained independently, providing food and absorbing CO₂."
+                    }
+                ]
+            },
+
+            planting: {
+                name: "Planting",
+                icon: "🌳",
+                levels: [
+                    {
+                        level: 1,
+                        title: "Fine Motor (Basic)",
+                        badge: "Fine Motor",
+                        badgeClass: "badge-fine",
+                        duration: "5 minutes",
+                        materials: "10 seeds (okra, beans, or moringa), small pots or seed trays with soil",
+                        steps: [
+                            "Take one seed at a time.",
+                            "Using your thumb and index finger, pick up the seed.",
+                            "Place it gently into a small hole in the soil.",
+                            "Repeat for all 10 seeds.",
+                            "Focus on precise placement."
+                        ],
+                        clinical: "Trains pincer grasp, hand-eye coordination, and precision.",
+                        climate: "Trees or plants are grown, absorbing CO₂ and providing food or shade."
+                    },
+                    {
+                        level: 2,
+                        title: "Fine Motor (Advanced)",
+                        badge: "Fine Motor",
+                        badgeClass: "badge-fine",
+                        duration: "7 minutes",
+                        materials: "15 seeds, small stick (depth gauge), seed trays with soil",
+                        steps: [
+                            "Use the small stick to measure the correct planting depth.",
+                            "Place each seed at the correct depth.",
+                            "Cover with soil gently.",
+                            "Use both hands to carefully place and cover each seed."
+                        ],
+                        clinical: "Trains bilateral coordination, precision, and hand-eye coordination.",
+                        climate: "More plants are grown correctly, increasing CO₂ absorption."
+                    },
+                    {
+                        level: 3,
+                        title: "Grip Strength (Basic)",
+                        badge: "Grip Strength",
+                        badgeClass: "badge-grip",
+                        duration: "10 minutes",
+                        materials: "Small hand trowel, soil or garden bed",
+                        steps: [
+                            "Hold the trowel in your recovery hand.",
+                            "Dig 10 planting holes.",
+                            "Squeeze the handle firmly with each dig.",
+                            "Focus on wrist stability and forearm rotation."
+                        ],
+                        clinical: "Builds grip strength, wrist stability, and forearm rotation.",
+                        climate: "Soil is prepared for planting, supporting reforestation and food security."
+                    },
+                    {
+                        level: 4,
+                        title: "Grip Strength (Advanced)",
+                        badge: "Grip Strength",
+                        badgeClass: "badge-grip",
+                        duration: "12 minutes",
+                        materials: "Larger trowel or small shovel, soil or garden bed",
+                        steps: [
+                            "Hold the tool with both hands.",
+                            "Dig 15 deeper planting holes.",
+                            "Alternate hands to build bilateral coordination.",
+                            "Focus on sustained grip force."
+                        ],
+                        clinical: "Builds sustained grip strength and bilateral coordination.",
+                        climate: "Larger holes prepared for bigger plants or trees."
+                    },
+                    {
+                        level: 5,
+                        title: "Balance (Basic)",
+                        badge: "Balance",
+                        badgeClass: "badge-balance",
+                        duration: "10 minutes",
+                        materials: "Stool, seeds or seedlings, pots or garden bed",
+                        steps: [
+                            "Sit on a stool near the planting area.",
+                            "Reach forward to plant seeds or seedlings.",
+                            "Lean forward, sideways, and across midline to reach different positions.",
+                            "Focus on maintaining your sitting balance."
+                        ],
+                        clinical: "Trains trunk control, reaching, and weight shifting.",
+                        climate: "Plants are placed in the ground correctly, increasing survival rates."
+                    },
+                    {
+                        level: 6,
+                        title: "Balance (Advanced)",
+                        badge: "Balance",
+                        badgeClass: "badge-balance",
+                        duration: "12 minutes",
+                        materials: "Seedlings or small trees, garden bed or open ground",
+                        steps: [
+                            "Stand in front of the planting area.",
+                            "Bend down to plant seedlings or small trees.",
+                            "Maintain your balance while bending and placing each plant.",
+                            "Plant 15 seedlings or 5 small trees."
+                        ],
+                        clinical: "Trains standing balance, bending, and postural control.",
+                        climate: "More plants are placed correctly, restoring ecosystems."
+                    },
+                    {
+                        level: 7,
+                        title: "Cognitive (Basic)",
+                        badge: "Cognitive",
+                        badgeClass: "badge-cognitive",
+                        duration: "10 minutes",
+                        materials: "Trowel, seeds or seedlings, watering can",
+                        steps: [
+                            "Follow this planting sequence: 'Dig a hole, place the seed, cover with soil, water the plant.'",
+                            "Complete the sequence for 10 plants.",
+                            "Focus on remembering the steps in order."
+                        ],
+                        clinical: "Trains attention, sequencing, and following multi-step instructions.",
+                        climate: "Plants are grown properly, increasing survival and CO₂ absorption."
+                    },
+                    {
+                        level: 8,
+                        title: "Cognitive (Advanced)",
+                        badge: "Cognitive",
+                        badgeClass: "badge-cognitive",
+                        duration: "15 minutes",
+                        materials: "Garden tools, trees or seedlings, measuring tape",
+                        steps: [
+                            "Plan where to plant trees for maximum shade and growth.",
+                            "Consider spacing (at least 3 meters apart for shade trees), sunlight, and water availability.",
+                            "Mark the planting locations.",
+                            "Write down your plan.",
+                            "Execute the plan by planting 3-5 trees."
+                        ],
+                        clinical: "Trains planning, problem-solving, and task organisation.",
+                        climate: "Trees are planted strategically for maximum survival, carbon absorption, and community benefit."
+                    },
+                    {
+                        level: 9,
+                        title: "Holistic Integration",
+                        badge: "Holistic",
+                        badgeClass: "badge-holistic",
+                        duration: "30 minutes",
+                        materials: "Complete planting tools and materials",
+                        steps: [
+                            "Plan your planting session (location, spacing, which plants to use).",
+                            "Prepare the soil (dig holes, loosen soil).",
+                            "Place seeds or seedlings in the holes.",
+                            "Cover with soil and water.",
+                            "Clean and store your tools.",
+                            "Set up a reminder to water the plants daily."
+                        ],
+                        clinical: "Integrates fine motor, grip strength, balance, and cognitive skills in one functional task.",
+                        climate: "Trees or plants are grown independently, contributing to reforestation and climate resilience."
+                    }
+                ]
+            }
+        };
+
+        // ------------------------------------------------------------
+        // RENDER FUNCTION
+        // ------------------------------------------------------------
+        function renderLevels(activityKey) {
+            const display = document.getElementById('levelDisplay');
+
+            if (!activityKey || !activityData[activityKey]) {
+                display.innerHTML = `
+                    <div class="no-activity">
+                        <h3>🌍 Select an activity above</h3>
+                        <p>Choose an activity to see the graded levels and detailed instructions.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const activity = activityData[activityKey];
+            let html = `<h2 style="margin-bottom:1rem; font-family:'Plus Jakarta Sans',sans-serif;">${activity.icon} ${activity.name} – Graded Activities</h2>`;
+
+            activity.levels.forEach(l => {
+                const badgeClass = l.badgeClass || 'badge-fine';
+                const badgeIcon = l.badge === 'Fine Motor' ? '🖐️' :
+                                  l.badge === 'Grip Strength' ? '💪' :
+                                  l.badge === 'Balance' ? '🧘' :
+                                  l.badge === 'Cognitive' ? '🧠' : '🌟';
+
+                const instructions = l.steps.map(step => `<li>${step}</li>`).join('');
+
+                html += `
+                    <div class="level-card">
+                        <div class="level-header">
+                            <h3>Level ${l.level}: ${l.title}</h3>
+                            <span class="level-badge ${badgeClass}">${badgeIcon} ${l.badge}</span>
+                        </div>
+
+                        <div class="level-meta-grid">
+                            <span>⏱️ Duration: ${l.duration}</span>
+                            <span>🧰 Materials: ${l.materials}</span>
+                        </div>
+
+                        <div style="margin:0.5rem 0; display:flex; flex-wrap:wrap; gap:0.5rem; font-size:0.9rem;">
+                            <span style="background:#d4edda; padding:0.2rem 0.8rem; border-radius:20px; color:#155724;">
+                                🌍 Climate: ${l.climate}
+                            </span>
+                            <span style="background:#cce5ff; padding:0.2rem 0.8rem; border-radius:20px; color:#004085;">
+                                🏥 Clinical: ${l.clinical}
+                            </span>
+                        </div>
+
+                        <div>
+                            <strong style="font-size:0.95rem;">📋 Step-by-Step Instructions:</strong>
+                            <ul class="level-instructions">
+                                ${instructions}
+                            </ul>
+                        </div>
+
+                        <div class="level-audio">
+                            <span style="font-size:0.9rem; font-weight:500;">🔊 Audio Instructions:</span>
+                            <select class="audio-lang-select" id="lang-${activityKey}-l${l.level}">
+                                <option value="en">English</option>
+                                <option value="tw">Twi</option>
+                                <option value="ew">Ewe</option>
+                                <option value="da">Dagbani</option>
+                                <option value="ga">Ga</option>
+                            </select>
+                            <button class="btn btn-audio-play btn-sm" onclick="playMockAudio('${activityKey}-l${l.level}')">▶️ Play</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            display.innerHTML = html;
+        }
+
+        // ------------------------------------------------------------
+        // EVENT LISTENER
+        // ------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', function() {
+            const select = document.getElementById('activitySelect');
+            if (select) {
+                select.addEventListener('change', function() {
+                    renderLevels(this.value);
+                });
+            }
+
+            // Hamburger menu toggle
+            const hamburger = document.getElementById('hamburger');
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    const navLinks = document.querySelector('.nav-links');
+                    if (navLinks) {
+                        navLinks.classList.toggle('active');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
+

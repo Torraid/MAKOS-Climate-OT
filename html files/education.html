@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Hub | MAKOS Climate OT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css files/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="makos_logo.png" alt="MAKOS Climate OT Logo" class="logo-img">
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="problems.html">Problems Addressed</a></li>
+                <li><a href="program.html">Home Program</a></li>
+                <li><a href="education.html" class="active">Education Hub</a></li>
+                <li><a href="therapists.html">Our Therapists</a></li>
+                <li><a href="booking.html">Book Appointment</a></li>
+                <li><a href="portal.html" class="portal-btn">Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="section education-hub-section">
+        <div class="container">
+            <h1 class="page-title">Stroke Recovery &amp; Eco-Therapy Education</h1>
+            <p class="section-subtitle">Plain-language guides, clinical insights, and caregiver safety courses. Use the audio selectors to listen in local dialects.</p>
+            
+            <div class="edu-layout">
+                <main class="edu-articles">
+                    
+                    <article class="edu-card fade-in-up">
+                        <div class="edu-card-header">
+                            <span class="edu-topic">Stroke Science 101</span>
+                            <div class="audio-panel">
+                                <select id="audio-lang-lesson1" class="audio-lang-select">
+                                    <option value="en">English Audio</option>
+                                    <option value="tw">Twi (Akuapem/Asante)</option>
+                                    <option value="ew">Ewe</option>
+                                    <option value="da">Dagbani</option>
+                                    <option value="ga">Ga</option>
+                                </select>
+                                <button class="btn-audio-play" onclick="playLessonAudio('lesson1')">Listen</button>
+                            </div>
+                        </div>
+                        <h2>What Happens in the Brain After a Stroke?</h2>
+                        <p>When a stroke occurs, blood flow to a part of the brain is interrupted, causing some brain cells to rest or get damaged. However, the brain has an extraordinary ability called <strong>neuroplasticity</strong>. This means the healthy parts of the brain can learn to take over the jobs of the damaged parts. The key to unlocking neuroplasticity is <em>repetitive, purposeful activity</em>.</p>
+                        <p class="highlight-box"><strong>Why Climate OT Works:</strong> Repetitive movements, like sorting seed types or reaching for plastic bottles, stimulate the brain's pathways. Because these tasks protect our local environment, they trigger dopamine&mdash;the brain's reward chemical&mdash;which speeds up physical skill recovery.</p>
+                    </article>
+
+                    <article class="edu-card fade-in-up">
+                        <div class="edu-card-header">
+                            <span class="edu-topic">Caregiver Safety</span>
+                            <div class="audio-panel">
+                                <select id="audio-lang-lesson2" class="audio-lang-select">
+                                    <option value="en">English Audio</option>
+                                    <option value="tw">Twi</option>
+                                    <option value="ew">Ewe</option>
+                                    <option value="da">Dagbani</option>
+                                    <option value="ga">Ga</option>
+                                </select>
+                                <button class="btn-audio-play" onclick="playLessonAudio('lesson2')">Listen</button>
+                            </div>
+                        </div>
+                        <h2>The Caregiver's Practical Guide to Joint Protection</h2>
+                        <p>When helping a stroke survivor with climate-active exercises at home, joint safety is your absolute priority. A weakened shoulder or wrist can easily be strained if stretched or positioned incorrectly.</p>
+                        <ul>
+                            <li><strong>Never Pull the Affected Arm:</strong> When assisting a patient to stand up or reach for a sorting bottle, never pull them by the weaker arm or shoulder. Always assist from their trunk or core.</li>
+                            <li><strong>Energy Conservation:</strong> Encourage the survivor to work in brief 10 to 15-minute bursts. Fatigue increases the risk of falls or joint overextension.</li>
+                            <li><strong>Encourage Active-Assist:</strong> Do not complete the sorting task for them. Support their forearm gently and let them use whatever active strength they have to move their fingers.</li>
+                        </ul>
+                    </article>
+
+                    <article class="edu-card fade-in-up">
+                        <div class="edu-card-header">
+                            <span class="edu-topic">Adaptive Mechanics</span>
+                            <div class="audio-panel">
+                                <select id="audio-lang-lesson3" class="audio-lang-select">
+                                    <option value="en">English Audio</option>
+                                    <option value="tw">Twi</option>
+                                    <option value="ew">Ewe</option>
+                                    <option value="da">Dagbani</option>
+                                    <option value="ga">Ga</option>
+                                </select>
+                                <button class="btn-audio-play" onclick="playLessonAudio('lesson3')">Listen</button>
+                            </div>
+                        </div>
+                        <h2>Ergonomics of Graded Bottle Squeezing &amp; Balance</h2>
+                        <p>Each physical task has a direct clinical and functional motor purpose. Adapting simple items like plastic waste allows us to address precise movement deficits.</p>
+                        <div class="edu-mechanics-grid">
+                            <div class="mechanic-info">
+                                <strong>Bottle Squeezing (Grip Recovery):</strong>
+                                <p>Squeezing bottles flat activates the superficial and deep finger flexor muscles. Screwing the cap back on trains bilateral coordination and forearm pronation.</p>
+                            </div>
+                            <div class="mechanic-info">
+                                <strong>Bamboo Reaching (Balance):</strong>
+                                <p>Sitting unsupported on a stool while reaching forward with a bamboo grabber to collect litter triggers the core abdominal muscles and erector spinae, restoring seated balance.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                </main>
+
+                <aside class="edu-sidebar">
+                    <div class="quiz-container">
+                        <h3>Knowledge Check</h3>
+                        <p class="quiz-intro">Test your understanding of safe, eco-rehabilitation practices.</p>
+                        
+                        <div id="quiz-workspace">
+                            <div class="quiz-question" id="quiz-question-box">
+                                <p id="q-text">Loading question...</p>
+                                <div class="quiz-options" id="q-options"></div>
+                            </div>
+                            <button id="next-quiz-btn" class="btn btn-secondary hidden" onclick="loadNextQuestion()">Next Question</button>
+                            <div id="quiz-feedback" class="status-msg"></div>
+                        </div>
+                    </div>
+
+                    <div class="sensitise-toolkit-box">
+                        <h3>Sensitization Toolkit</h3>
+                        <p>Are you part of the GreenRes sensitization team? Download our clear visual guide containing printable placards to educate local communities on stroke prevention and waste separation.</p>
+                        <button class="btn btn-primary" onclick="alert('Downloading Accra Community Sensitization Toolkit PDF (Simulated)')">Download Toolkit (PDF)</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 MAKOS Climate OT. Healing people, protecting ecosystems.</p>
+            <div class="footer-links">
+                <a href="about.html">About Us</a> | 
+                <a href="contact.html">Contact</a> | 
+                <a href="privacy.html">Privacy Policy</a> | 
+                <a href="terms.html">Terms of Use</a>
+            </div>
+            <p class="designed-by">Designed by Keymos_golden</p>
+        </div>
+    </footer>
+    <script src="../script files/script.js"></script>
+</body>
+</html>

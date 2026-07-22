@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Therapists | MAKOS Climate OT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css files/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="makos_logo.png" alt="MAKOS Climate OT Logo" class="logo-img">
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="problems.html">Problems Addressed</a></li>
+                <li><a href="program.html">Home Program</a></li>
+                <li><a href="education.html">Education Hub</a></li>
+                <li><a href="therapists.html" class="active">Our Therapists</a></li>
+                <li><a href="booking.html">Book Appointment</a></li>
+                <li><a href="portal.html" class="portal-btn">Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="page-title">Meet Our Occupational Therapists</h1>
+            <p class="section-subtitle">Our team consists of registered OTs specialized in neuro-rehabilitation and climate-integrated clinical solutions.</p>
+            
+            <div id="therapist-grid" class="therapist-grid">
+                <div class="therapist-card fade-in-up">
+                    <img src="./image.png/therapist 1.jpg" alt="Dr. Moses Troanu Goldenkey" class="therapist-img">
+                    <div class="therapist-info">
+                        <h3>Dr. Moses Troanu Goldenkey</h3>
+                        <span class="badge ot-badge">Senior Occupational Therapist (OT)</span>
+                        <p>Specializes in post-stroke fine motor restoration through organic seed sorting and adaptive gardening tasks.</p>
+                    </div>
+                </div>
+
+                <div class="therapist-card fade-in-up">
+                    <img src="../html files/image.png/therapist 2.png" alt="OT Salomey Anane" class="therapist-img">
+                    <div class="therapist-info">
+                        <h3>OT Salomey Anane</h3>
+                        <span class="badge ot-badge">Lead OT Researcher</span>
+                        <p>Focused on standing balance, lower extremity coordination, and bilateral sensory recovery via water irrigation systems.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-therapist-wrapper fade-in-up">
+                <h2>Add an OT Team Member</h2>
+                <p>Register a new therapist on the clinical roster by completing the fields below.</p>
+                
+                <form id="add-therapist-form" class="standard-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="therapist-name">Full Name</label>
+                            <input type="text" id="therapist-name" placeholder="e.g. Dr. Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="therapist-role">Specialization Title</label>
+                            <input type="text" id="therapist-role" placeholder="e.g. Clinical OT Specialist" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="therapist-bio">Professional Bio &amp; Philosophy</label>
+                        <textarea id="therapist-bio" rows="3" placeholder="Briefly write about their approach to climate-active rehabilitation..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="therapist-photo">Upload Therapist Portrait</label>
+                        <input type="file" id="therapist-photo" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">Add Profile to Grid</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 MAKOS Climate OT. Healing people, protecting ecosystems.</p>
+            <div class="footer-links">
+                <a href="about.html">About Us</a> | 
+                <a href="contact.html">Contact</a> | 
+                <a href="privacy.html">Privacy Policy</a> | 
+                <a href="terms.html">Terms of Use</a>
+            </div>
+            <p class="designed-by">Designed by Keymos_golden</p>
+        </div>
+    </footer>
+    <script src="../script files/script.js"></script>
+</body>
+</html>
